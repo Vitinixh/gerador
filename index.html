@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gerador de Códigos</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="header-actions">
+        <a class="btn-historico-topo" href="historico.html" target="_blank" rel="noopener noreferrer">Histórico</a>
+      </div>
+      <h1>Gerador de Códigos</h1>
+      <p class="subtitle">Crie códigos aleatórios personalizados em segundos</p>
+    </header>
+
+    <div class="card">
+      <form id="form">
+        <div class="field">
+          <label id="preset-label">Predefinições</label>
+          <div class="preset-controles">
+            <div class="select-custom" id="preset-select">
+              <button type="button" class="select-custom-toggle" id="preset-toggle" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="preset-label">
+                <span id="preset-toggle-label">Nenhuma predefinição salva</span>
+                <span class="select-custom-seta" aria-hidden="true">▾</span>
+              </button>
+              <ul class="select-custom-lista" id="preset-lista" role="listbox" hidden></ul>
+            </div>
+            <button type="button" id="preset-salvar-btn">Salvar atual</button>
+            <button type="button" id="preset-excluir-btn" disabled>Excluir</button>
+          </div>
+        </div>
+
+        <div class="grid">
+          <div class="field">
+            <label for="quantidade">Quantidade de códigos</label>
+            <input type="number" id="quantidade" min="1" max="10000" value="10">
+          </div>
+
+          <div class="field">
+            <label for="tamanho">Tamanho do código</label>
+            <input type="number" id="tamanho" min="1" max="128" value="8">
+          </div>
+        </div>
+
+        <div class="grid">
+          <div class="field">
+            <label for="prefixo-texto">Prefixo / Sufixo (opcional)</label>
+            <input type="text" id="prefixo-texto" placeholder="Ex: PROMO-">
+          </div>
+
+          <div class="field">
+            <label>Posição do texto</label>
+            <div class="radio-row">
+              <label class="radio-option">
+                <input type="radio" name="posicao" value="prefixo" checked>
+                <span>Início (prefixo)</span>
+              </label>
+              <label class="radio-option">
+                <input type="radio" name="posicao" value="sufixo">
+                <span>Fim (sufixo)</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Tipos de caracteres incluídos</label>
+          <div class="checkbox-grid">
+            <label class="checkbox-option">
+              <input type="checkbox" id="tipo-maiusculas" checked>
+              <span>Letras maiúsculas <em>(A-Z)</em></span>
+            </label>
+            <label class="checkbox-option">
+              <input type="checkbox" id="tipo-minusculas" checked>
+              <span>Letras minúsculas <em>(a-z)</em></span>
+            </label>
+            <label class="checkbox-option">
+              <input type="checkbox" id="tipo-numeros" checked>
+              <span>Números <em>(0-9)</em></span>
+            </label>
+            <label class="checkbox-option">
+              <input type="checkbox" id="tipo-especiais">
+              <span>Caracteres especiais <em>(!@#$%...)</em></span>
+            </label>
+          </div>
+        </div>
+
+        <button type="submit" id="gerar-btn">Gerar códigos</button>
+        <p class="error" id="error-msg"></p>
+      </form>
+    </div>
+
+    <div class="card resultado-flutuante" id="resultado-card" hidden>
+      <div class="resultado-header" id="resultado-header">
+        <span class="drag-handle" aria-hidden="true">⠿</span>
+        <h2>Códigos gerados (<span id="contagem">0</span>)</h2>
+        <div class="acoes">
+          <button type="button" id="copiar-btn">Copiar tudo</button>
+          <button type="button" id="baixar-btn">Baixar .txt</button>
+          <button type="button" id="esconder-btn" title="Esconder">Esconder</button>
+        </div>
+      </div>
+      <p class="aviso-repetido" id="aviso-repetido" hidden></p>
+      <ul class="lista-codigos" id="resultado-lista"></ul>
+    </div>
+
+    <button type="button" id="mostrar-resultado-btn" class="mostrar-resultado-btn" hidden>
+      Ver códigos gerados (<span id="mostrar-contagem">0</span>)
+    </button>
+  </div>
+
+  <div class="modal-overlay" id="modal-confirmar" hidden>
+    <div class="modal-caixa">
+      <h3 id="modal-titulo">Confirmar ação</h3>
+      <p id="modal-mensagem"></p>
+      <div class="modal-acoes">
+        <button type="button" id="modal-cancelar-btn">Cancelar</button>
+        <button type="button" id="modal-confirmar-btn">Confirmar</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="modal-prompt" hidden>
+    <div class="modal-caixa">
+      <h3 id="modal-prompt-titulo">Salvar predefinição</h3>
+      <p id="modal-prompt-mensagem">Dê um nome para esta predefinição:</p>
+      <input type="text" id="modal-prompt-input" class="modal-input" placeholder="Ex: Promoção padrão">
+      <div class="modal-acoes">
+        <button type="button" id="modal-prompt-cancelar-btn">Cancelar</button>
+        <button type="button" id="modal-prompt-confirmar-btn">Salvar</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

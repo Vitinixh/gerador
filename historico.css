@@ -1,0 +1,348 @@
+:root {
+  --bg: #3a0d0d;
+  --bg-gradient: radial-gradient(1400px 900px at 50% -5%, #6b1a1a 0%, #3a0d0d 65%);
+  --card-bg: #4a1212;
+  --text: #f3e2b8;
+  --muted: #d9b98a;
+  --accent: #d9b23a;
+  --accent-bright: #f3d16a;
+  --border: #7a2424;
+  --border-soft: #5c1a1a;
+  --danger: #ff6b6b;
+  --danger-bg: rgba(255, 92, 92, 0.18);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  background: var(--bg-gradient), var(--bg);
+  background-attachment: fixed;
+  color: var(--text);
+  min-height: 100vh;
+}
+
+.container {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 40px 20px 80px;
+}
+
+header {
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.voltar-link {
+  display: inline-block;
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 0.85rem;
+  margin-bottom: 18px;
+  border: 1px solid var(--border);
+  padding: 6px 12px;
+  border-radius: 999px;
+}
+
+.voltar-link:hover {
+  color: var(--accent-bright);
+  border-color: var(--accent);
+}
+
+h1 {
+  font-size: 2rem;
+  margin: 0 0 8px;
+  color: var(--accent);
+  text-shadow: 0 0 10px rgba(217, 178, 58, 0.65), 0 0 28px rgba(217, 178, 58, 0.35);
+  letter-spacing: 0.5px;
+}
+
+.subtitle {
+  color: var(--muted);
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+.card {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(160deg, var(--card-bg), #3a0d0d);
+  border: 1px solid var(--border);
+  box-shadow: 0 0 0 1px rgba(217, 178, 58, 0.1), 0 12px 30px rgba(0, 0, 0, 0.4);
+  border-radius: 14px;
+  padding: 24px;
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, var(--accent) 25%, var(--accent-bright) 50%, var(--accent) 75%, transparent);
+  opacity: 0.9;
+}
+
+.resultado-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 16px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.resultado-header h2 {
+  font-size: 1.15rem;
+  margin: 0;
+  color: var(--accent-bright);
+  text-shadow: 0 0 10px rgba(217, 178, 58, 0.4);
+}
+
+.acoes {
+  display: flex;
+  gap: 8px;
+}
+
+.acoes button {
+  padding: 8px 14px;
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.acoes button:hover:not(:disabled) {
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+.acoes button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.empty-state {
+  color: var(--muted);
+  font-size: 0.9rem;
+  margin: 0;
+}
+
+.lista-lotes {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.lote-item {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+  background: rgba(0, 0, 0, 0.18);
+}
+
+.lote-header {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px;
+  background: transparent;
+  color: var(--text);
+  border: none;
+  text-align: left;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+.lote-header:hover {
+  color: var(--accent-bright);
+}
+
+.lote-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+.lote-data {
+  font-weight: 700;
+  font-size: 0.92rem;
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  color: var(--accent);
+  text-shadow: 0 0 8px rgba(217, 178, 58, 0.3);
+}
+
+.lote-badge {
+  font-size: 0.75rem;
+  color: var(--bg);
+  background: var(--accent);
+  padding: 2px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+  font-weight: 700;
+}
+
+.lote-seta {
+  font-size: 0.8rem;
+  color: var(--muted);
+  flex-shrink: 0;
+}
+
+.lista-codigos {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-height: 360px;
+  overflow-y: auto;
+  border-top: 1px solid var(--border-soft);
+  scrollbar-color: var(--accent) transparent;
+  scrollbar-width: thin;
+}
+
+.lista-codigos::-webkit-scrollbar {
+  width: 8px;
+}
+
+.lista-codigos::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.lista-codigos::-webkit-scrollbar-thumb {
+  background: var(--accent);
+  border-radius: 999px;
+}
+
+.codigo-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--border-soft);
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  font-size: 0.9rem;
+}
+
+.codigo-item:last-child {
+  border-bottom: none;
+}
+
+.codigo-item.duplicado {
+  background: var(--danger-bg);
+}
+
+.codigo-texto {
+  overflow-wrap: anywhere;
+  color: var(--text);
+}
+
+.copiar-item-btn {
+  flex-shrink: 0;
+  padding: 6px 12px;
+  background: transparent;
+  color: var(--accent);
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.copiar-item-btn:hover:not(:disabled) {
+  background: var(--accent);
+  color: var(--bg);
+}
+
+.copiar-item-btn:disabled {
+  color: var(--danger);
+  border-color: var(--danger);
+  opacity: 0.75;
+  cursor: not-allowed;
+}
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 2, 2, 0.65);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 300;
+  padding: 20px;
+}
+
+.modal-overlay[hidden] {
+  display: none;
+}
+
+.modal-caixa {
+  width: 100%;
+  max-width: 380px;
+  background: linear-gradient(160deg, var(--card-bg), #3a0d0d);
+  border: 1px solid var(--accent);
+  border-radius: 14px;
+  padding: 24px;
+  box-shadow: 0 0 0 1px rgba(217, 178, 58, 0.15), 0 25px 60px rgba(0, 0, 0, 0.6);
+}
+
+.modal-caixa h3 {
+  margin: 0 0 12px;
+  color: var(--accent);
+  text-shadow: 0 0 10px rgba(217, 178, 58, 0.4);
+  font-size: 1.1rem;
+}
+
+.modal-caixa p {
+  margin: 0 0 22px;
+  color: var(--text);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.modal-acoes {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.modal-acoes button {
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  border: 1px solid var(--border);
+}
+
+#modal-cancelar-btn {
+  background: transparent;
+  color: var(--text);
+}
+
+#modal-cancelar-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+#modal-confirmar-btn {
+  background: var(--danger);
+  border-color: var(--danger);
+  color: #2b0505;
+}
+
+#modal-confirmar-btn:hover {
+  background: #ff8a8a;
+}

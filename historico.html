@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Histórico de Códigos</title>
+<link rel="stylesheet" href="historico.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <a class="voltar-link" href="index.html">← Voltar para o gerador</a>
+      <h1>Histórico de Códigos</h1>
+      <p class="subtitle">Todas as gerações salvas neste navegador, com data e horário exatos</p>
+    </header>
+
+    <div class="card">
+      <div class="resultado-header">
+        <h2>Gerações (<span id="historico-contagem">0</span>)</h2>
+        <div class="acoes">
+          <button type="button" id="historico-limpar-btn">Limpar histórico</button>
+        </div>
+      </div>
+      <p class="empty-state" id="historico-vazio">Nenhum código gerado ainda. Volte ao gerador e crie seus primeiros códigos.</p>
+      <div class="lista-lotes" id="historico-lista"></div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="modal-confirmar" hidden>
+    <div class="modal-caixa">
+      <h3 id="modal-titulo">Confirmar ação</h3>
+      <p id="modal-mensagem"></p>
+      <div class="modal-acoes">
+        <button type="button" id="modal-cancelar-btn">Cancelar</button>
+        <button type="button" id="modal-confirmar-btn">Confirmar</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="historico.js"></script>
+</body>
+</html>
